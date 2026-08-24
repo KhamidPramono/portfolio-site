@@ -52,7 +52,7 @@ portfolio-site/
 
 ## Change personal information
 
-Edit `src/config/site.ts`. It is the single source of truth for your name, title, introduction, biography, email, social links, resume path, profile image, education, interests, skills, technologies, and tools. You do not need to update the header, hero, About page, or footer separately.
+Edit `src/config/site.ts`. It is the single source of truth for your production site URL, name, title, introduction, biography, email, social links, resume path, profile image, education, interests, skills, technologies, and tools. You do not need to update the header, hero, About page, or footer separately.
 
 To add a profile image:
 
@@ -234,6 +234,8 @@ This is a static Astro site, so Vercel can deploy it without an adapter or envir
 4. Confirm the **Astro** framework preset, then choose **Deploy**.
 
 Vercel runs `npm run build` and publishes `dist/`. Later pushes to the production branch deploy automatically.
+
+After Vercel gives you the final domain, set `siteUrl` in `src/config/site.ts` to that HTTPS address and deploy once more. This keeps canonical and social-preview URLs correct.
 
 For the CLI route:
 

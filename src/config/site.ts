@@ -1,6 +1,8 @@
 // Start here when personalizing the portfolio. This is the single source of truth
 // for identity, navigation, social links, biography, and skills.
 export const siteConfig = {
+  // Change this after moving the portfolio to a different production domain.
+  siteUrl: 'https://your-name-game-data-portfolio.mhusenhawafi.chatgpt.site',
   name: 'Your Name',
   title: 'Game Developer & Data Science Enthusiast',
   introduction:
