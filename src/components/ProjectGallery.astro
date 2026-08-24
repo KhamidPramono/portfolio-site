@@ -1,0 +1,27 @@
+---
+interface GalleryItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  items: GalleryItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="project-gallery" aria-labelledby="project-gallery-title">
+    <h2 id="project-gallery-title">Gallery</h2>
+    <div class="gallery-grid">
+      {items.map((item) => (
+        <figure>
+          <img src={item.src} alt={item.alt} width="1200" height="800" loading="lazy" />
+          {item.caption && <figcaption>{item.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

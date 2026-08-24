@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  skills: readonly string[];
+  index?: number;
+}
+
+const { title, skills, index = 0 } = Astro.props;
+---
+
+<section class="skill-group">
+  <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
+  <h2>{title}</h2>
+  <ul>
+    {skills.map((skill) => <li>{skill}</li>)}
+  </ul>
+</section>

@@ -1,0 +1,35 @@
+---
+import { ArrowRight, Download } from '@lucide/astro';
+import { siteConfig } from '@/config/site';
+
+const initials = siteConfig.name
+  .split(' ')
+  .filter(Boolean)
+  .map((word) => word[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<section class="site-shell hero" aria-labelledby="hero-title">
+  <div class="profile-frame">
+    {siteConfig.profileImage ? (
+      <img src={siteConfig.profileImage} alt={siteConfig.profileImageAlt} width="480" height="480" />
+    ) : (
+      <span class="profile-monogram" aria-hidden="true">{initials}</span>
+    )}
+  </div>
+  <div>
+    <p class="eyebrow">Developer portfolio / 2026</p>
+    <h1 id="hero-title">I build <span>playable ideas</span> and useful intelligence.</h1>
+    <p class="hero-intro">{siteConfig.introduction}</p>
+    <div class="hero-actions">
+      <a class="button button--solid" href="#featured-projects">
+        View projects <ArrowRight size={17} aria-hidden="true" />
+      </a>
+      <a class="button" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
+        Resume <Download size={17} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

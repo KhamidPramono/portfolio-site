@@ -1,0 +1,45 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import { categoryConfig } from '@/config/site';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const { data } = project;
+const category = categoryConfig[data.category];
+const facts = [
+  data.role,
+  data.engine,
+  data.projectType,
+  data.teamSize ? `${data.teamSize} ${data.teamSize === 1 ? 'person' : 'people'}` : undefined,
+  data.duration,
+].filter(Boolean);
+---
+
+<a class="project-card" href={`/projects/${project.id}`} aria-label={`View ${data.title} project`}>
+  <ProjectCover title={data.title} category={data.category} coverImage={data.coverImage} coverAlt={data.coverAlt} />
+  <div class="project-body">
+    <div class="project-topline">
+      <span>{String(index + 1).padStart(2, '0')} / {category.label}</span>
+      <span>{data.year}</span>
+    </div>
+    <div class="project-title-row">
+      <h3>{data.title}</h3>
+      <ArrowUpRight class="project-arrow" size={22} aria-hidden="true" />
+    </div>
+    <p class="project-summary">{data.summary}</p>
+    {facts.length > 0 && (
+      <div class="card-facts" aria-label="Project details">
+        {facts.slice(0, 3).map((fact) => <span>{fact}</span>)}
+      </div>
+    )}
+    <div class="project-meta" aria-label="Technologies">
+      {data.technologies.slice(0, 4).map((technology) => <span class="tag">{technology}</span>)}
+    </div>
+  </div>
+</a>

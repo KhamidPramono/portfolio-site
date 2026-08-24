@@ -1,0 +1,25 @@
+---
+import { Mail } from '@lucide/astro';
+import { siteConfig } from '@/config/site';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  includeEmail?: boolean;
+}
+
+const { includeEmail = false } = Astro.props;
+---
+
+<div class="social-links" aria-label="Social links">
+  <a class="icon-link" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+    <BrandIcon name="github" />
+  </a>
+  <a class="icon-link" href={siteConfig.linkedInUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+    <BrandIcon name="linkedin" />
+  </a>
+  {includeEmail && (
+    <a class="icon-link" href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.name}`}>
+      <Mail size={20} aria-hidden="true" />
+    </a>
+  )}
+</div>

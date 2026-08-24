@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectArchive from '@/components/ProjectArchive.astro';
+import { categoryConfig } from '@/config/site';
+
+const category = 'data-science';
+const projects = (await getCollection('projects', ({ data }) => data.category === category))
+  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const details = categoryConfig[category];
+---
+
+<BaseLayout title={details.label} description={details.description}>
+  <ProjectArchive category={category} projects={projects} />
+</BaseLayout>

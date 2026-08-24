@@ -1,0 +1,15 @@
+---
+import { siteConfig } from '@/config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-shell footer-inner">
+    <span>© {year} {siteConfig.name}. Built with Astro.</span>
+    <div class="footer-links" aria-label="Footer links">
+      <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+      <a href={siteConfig.linkedInUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={`mailto:${siteConfig.email}`}>Email</a>
+    </div>
+  </div>
+</footer>

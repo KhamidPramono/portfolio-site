@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categoryConfig } from '@/config/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const rows = [
+  { label: 'Category', value: categoryConfig[data.category].label },
+  { label: 'Role', value: data.role },
+  { label: 'Project type', value: data.projectType },
+  { label: 'Engine', value: data.engine },
+  { label: 'Team size', value: data.teamSize ? `${data.teamSize} ${data.teamSize === 1 ? 'person' : 'people'}` : undefined },
+  { label: 'Development time', value: data.duration },
+  { label: 'Year', value: String(data.year) },
+].filter((row): row is { label: string; value: string } => Boolean(row.value));
+---
+
+<dl class="project-info-list">
+  {rows.map((row) => (
+    <div>
+      <dt>{row.label}</dt>
+      <dd>{row.value}</dd>
+    </div>
+  ))}
+</dl>
+{data.technologies.length > 0 && (
+  <div class="project-tech-block">
+    <span class="meta-label">Technologies</span>
+    <div class="project-meta">
+      {data.technologies.map((technology) => <span class="tag">{technology}</span>)}
+    </div>
+  </div>
+)}

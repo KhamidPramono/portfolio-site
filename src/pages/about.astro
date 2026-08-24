@@ -1,0 +1,75 @@
+---
+import { ArrowUpRight, Download, Mail } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import SkillList from '@/components/SkillList.astro';
+import { siteConfig } from '@/config/site';
+
+const initials = siteConfig.name
+  .split(' ')
+  .filter(Boolean)
+  .map((word) => word[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+const skills = Object.entries(siteConfig.skills);
+---
+
+<BaseLayout title="About" description={`About ${siteConfig.name}: ${siteConfig.biography}`}>
+  <section class="site-shell about-page" aria-labelledby="about-title">
+    <SectionTitle eyebrow="Profile / Approach" title="About me" description="The person, skills, and interests behind the projects." headingId="about-title" />
+
+    <div class="about-intro-grid">
+      <div class="profile-frame about-photo">
+        {siteConfig.profileImage ? (
+          <img src={siteConfig.profileImage} alt={siteConfig.profileImageAlt} width="640" height="640" />
+        ) : (
+          <span class="profile-monogram" aria-hidden="true">{initials}</span>
+        )}
+      </div>
+      <div class="about-copy">
+        <p class="about-lead">{siteConfig.biography}</p>
+        <p>I care about systems that are understandable, maintainable, and useful—whether that means responsive player controls or a model whose results can be clearly explained.</p>
+        <div class="hero-actions">
+          <a class="button button--solid" href={`mailto:${siteConfig.email}`}>
+            <Mail size={17} aria-hidden="true" /> Get in touch
+          </a>
+          <a class="button" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
+            Resume <Download size={17} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section-heading">
+      <p class="eyebrow">Capabilities</p>
+      <h2>Skills & technologies</h2>
+    </div>
+    <div class="skills-grid">
+      {skills.map(([title, items], index) => <SkillList title={title} skills={items} index={index} />)}
+    </div>
+
+    <div class="about-details-grid">
+      <section>
+        <p class="eyebrow">Education</p>
+        <div class="education-list">
+          {siteConfig.education.map((item) => (
+            <article>
+              <span class="meta-label">{item.period}</span>
+              <h3>{item.qualification}</h3>
+              <p>{item.school}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <p class="eyebrow">Current interests</p>
+        <ul class="interest-list">
+          {siteConfig.interests.map((interest) => (
+            <li><ArrowUpRight size={17} aria-hidden="true" /> {interest}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import type { ProjectCategory } from '@/config/site';
+
+interface Props {
+  title: string;
+  category: ProjectCategory;
+  coverImage?: string;
+  coverAlt?: string;
+  variant?: 'card' | 'detail';
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  title,
+  category,
+  coverImage,
+  coverAlt,
+  variant = 'card',
+  loading = 'lazy',
+} = Astro.props;
+const mark = category === 'game-development' ? 'PLAY' : 'DATA';
+---
+
+<div class={variant === 'card' ? 'project-media' : 'project-detail-media'}>
+  {coverImage ? (
+    <img src={coverImage} alt={coverAlt ?? `${title} project cover`} width="1280" height="720" loading={loading} />
+  ) : (
+    <div class:list={['project-fallback', `project-fallback--${category}`]} role="img" aria-label={`${title} placeholder cover`}>
+      <span class="project-fallback-mark">{mark}</span>
+    </div>
+  )}
+</div>

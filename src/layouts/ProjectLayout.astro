@@ -1,0 +1,74 @@
+---
+import { ArrowLeft, ExternalLink } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import { categoryConfig } from '@/config/site';
+import BaseLayout from './BaseLayout.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+import ProjectInfo from '@/components/ProjectInfo.astro';
+import ProjectGallery from '@/components/ProjectGallery.astro';
+import ProjectVideo from '@/components/ProjectVideo.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const category = categoryConfig[data.category];
+---
+
+<BaseLayout title={data.title} description={data.summary} image={data.coverImage ?? null}>
+  <article class="site-shell project-page">
+    <a class="back-link" href={category.href}>
+      <ArrowLeft size={18} aria-hidden="true" /> Back to {category.label}
+    </a>
+
+    <ProjectCover
+      title={data.title}
+      category={data.category}
+      coverImage={data.coverImage}
+      coverAlt={data.coverAlt}
+      variant="detail"
+      loading="eager"
+    />
+
+    <header class="project-heading">
+      <p class="eyebrow">{category.label} / {data.year}</p>
+      <h1>{data.title}</h1>
+    </header>
+
+    <div class="project-summary-grid">
+      <section class="info-panel">
+        <span class="meta-label">About</span>
+        <p>{data.summary}</p>
+      </section>
+      <section class="info-panel">
+        <span class="meta-label">Project info</span>
+        <ProjectInfo project={project} />
+      </section>
+    </div>
+
+    <div class="prose-content">
+      <slot />
+    </div>
+
+    <ProjectVideo src={data.video} title={data.title} />
+    <ProjectGallery items={data.gallery} />
+
+    {(data.github || data.demo) && (
+      <div class="project-actions" aria-label="Project links">
+        {data.github && (
+          <a class="button" href={data.github} target="_blank" rel="noreferrer">
+            <BrandIcon name="github" size={17} /> View source
+          </a>
+        )}
+        {data.demo && (
+          <a class="button button--solid" href={data.demo} target="_blank" rel="noreferrer">
+            View demo <ExternalLink size={17} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    )}
+  </article>
+</BaseLayout>

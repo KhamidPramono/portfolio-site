@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { ProjectCategory } from '@/config/site';
+import { categoryConfig } from '@/config/site';
+import ProjectGrid from './ProjectGrid.astro';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  category: ProjectCategory;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { category, projects } = Astro.props;
+const details = categoryConfig[category];
+---
+
+<section class="site-shell archive-page" aria-labelledby="archive-title">
+  <SectionTitle eyebrow="Project archive" title={details.label} description={details.description} headingId="archive-title" />
+  {projects.length > 0 ? (
+    <ProjectGrid projects={projects} />
+  ) : (
+    <p class="empty-state">No projects yet. Add a Markdown file in <code>src/content/projects</code> to publish one.</p>
+  )}
+</section>

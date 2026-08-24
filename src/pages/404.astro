@@ -1,0 +1,13 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The requested portfolio page could not be found." image={null}>
+  <section class="site-shell not-found">
+    <p class="eyebrow">404 / Missing route</p>
+    <h1>This page wandered off the build.</h1>
+    <p>The link may be outdated, or the project file may have been removed.</p>
+    <a class="button" href="/"><ArrowLeft size={17} aria-hidden="true" /> Return home</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import { ExternalLink } from '@lucide/astro';
+
+interface Props {
+  src?: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+let youtubeId: string | undefined;
+
+if (src?.startsWith('http')) {
+  try {
+    const url = new URL(src);
+    if (url.hostname === 'youtu.be') youtubeId = url.pathname.slice(1);
+    if (url.hostname.includes('youtube.com')) {
+      youtubeId = url.searchParams.get('v') ?? url.pathname.split('/embed/')[1]?.split('/')[0];
+    }
+  } catch {
+    youtubeId = undefined;
+  }
+}
+---
+
+{src && (
+  <section class="project-video" aria-labelledby="project-video-title">
+    <h2 id="project-video-title">Video</h2>
+    {youtubeId ? (
+      <div class="video-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+          title={`${title} video`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    ) : src.startsWith('/') ? (
+      <video class="local-video" controls preload="metadata">
+        <source src={src} />
+        Your browser does not support the video element.
+      </video>
+    ) : (
+      <a class="button" href={src} target="_blank" rel="noreferrer">
+        Watch project video <ExternalLink size={17} aria-hidden="true" />
+      </a>
+    )}
+  </section>
+)}

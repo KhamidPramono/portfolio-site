@@ -1,0 +1,25 @@
+---
+import { siGithub } from 'simple-icons';
+
+interface Props {
+  name: 'github' | 'linkedin';
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+---
+
+{name === 'github' ? (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={siGithub.path}></path>
+  </svg>
+) : (
+  <span class="linkedin-mark" style={`font-size:${size * 0.8}px`} aria-hidden="true">in</span>
+)}
