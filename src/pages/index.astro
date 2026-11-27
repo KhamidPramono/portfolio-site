@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight, Braces, ChartNoAxesCombined } from '@lucide/astro';
+import { ArrowRight, Braces } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
 import ProjectGrid from '@/components/ProjectGrid.astro';
 import { siteConfig } from '@/config/site';
 
-const featuredProjects = (await getCollection('projects', ({ data }) => data.featured))
+const featuredProjects = (await getCollection('projects', ({ data }) => data.visible && data.featured && data.category === 'game-development'))
   .sort((a, b) => b.data.year - a.data.year);
 ---
 
@@ -16,7 +16,6 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.fea
   <section class="site-shell section" id="featured-projects" aria-labelledby="featured-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Selected build logs</p>
         <h2 id="featured-title">Featured projects</h2>
       </div>
       <a class="section-link" href="/game-development">
@@ -24,41 +23,5 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.fea
       </a>
     </div>
     <ProjectGrid projects={featuredProjects} />
-  </section>
-
-  <section class="site-shell section discipline-section" aria-labelledby="disciplines-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Two complementary practices</p>
-        <h2 id="disciplines-title">What I build</h2>
-      </div>
-    </div>
-    <div class="discipline-grid">
-      <a class="discipline-card" href="/game-development">
-        <Braces size={28} aria-hidden="true" />
-        <span class="project-index">01 / Game Development</span>
-        <h3>Systems players can feel.</h3>
-        <p>Gameplay architecture, artificial intelligence, tools, shaders, and experiments built around clear player feedback.</p>
-        <span class="section-link">View game projects <ArrowRight size={18} aria-hidden="true" /></span>
-      </a>
-      <a class="discipline-card" href="/data-science">
-        <ChartNoAxesCombined size={28} aria-hidden="true" />
-        <span class="project-index">02 / Data Science</span>
-        <h3>Evidence people can use.</h3>
-        <p>Analysis, machine learning, and visualization that turn difficult datasets into understandable decisions.</p>
-        <span class="section-link">View data projects <ArrowRight size={18} aria-hidden="true" /></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="site-shell section about-preview" aria-labelledby="about-preview-title">
-    <p class="eyebrow">About / Toolkit</p>
-    <div class="about-preview-grid">
-      <h2 id="about-preview-title">Technical depth, clear communication, thoughtful craft.</h2>
-      <div>
-        <p>{siteConfig.biography}</p>
-        <a class="section-link" href="/about">More about me <ArrowRight size={18} aria-hidden="true" /></a>
-      </div>
-    </div>
   </section>
 </BaseLayout>

@@ -5,7 +5,7 @@ import ProjectArchive from '@/components/ProjectArchive.astro';
 import { categoryConfig } from '@/config/site';
 
 const category = 'game-development';
-const projects = (await getCollection('projects', ({ data }) => data.category === category))
+const projects = (await getCollection('projects', ({ data }) => data.visible && data.category === category))
   .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
 const details = categoryConfig[category];
 ---

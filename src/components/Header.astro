@@ -7,7 +7,6 @@ const currentPath = Astro.url.pathname;
 const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Game Development', href: '/game-development' },
-  { label: 'Data Science', href: '/data-science' },
   { label: 'About', href: '/about' },
 ];
 
@@ -19,7 +18,7 @@ const isCurrent = (href: string) =>
   <div class="site-shell header-inner">
     <a class="brand" href="/" aria-label={`${siteConfig.name}, home`}>
       <span class="brand-name">{siteConfig.name}</span>
-      <span class="brand-title">{siteConfig.title}</span>
+ 
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">

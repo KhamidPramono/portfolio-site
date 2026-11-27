@@ -16,8 +16,9 @@ const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string().min(1),
-    category: z.enum(['game-development', 'data-science']),
+    category: z.enum(['game-development']),
     featured: z.boolean().default(false),
+    visible: z.boolean().default(true),
     year: z.number().int(),
     summary: z.string().min(1),
     coverImage: optionalPublicPath,

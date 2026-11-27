@@ -2,6 +2,7 @@
 title: 'Game Project Two — Placeholder'
 category: 'game-development'
 featured: false
+visible: false
 year: 2025
 summary: 'A sample systems-focused game project demonstrating how to document mechanics, tooling, and iteration.'
 technologies:

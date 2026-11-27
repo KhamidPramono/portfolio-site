@@ -12,8 +12,8 @@ interface Props {
 const { project, index = 0 } = Astro.props;
 const { data } = project;
 const category = categoryConfig[data.category];
+const projectHref = `/projects/${project.id}`;
 const facts = [
-  data.role,
   data.engine,
   data.projectType,
   data.teamSize ? `${data.teamSize} ${data.teamSize === 1 ? 'person' : 'people'}` : undefined,
@@ -21,7 +21,7 @@ const facts = [
 ].filter(Boolean);
 ---
 
-<a class="project-card" href={`/projects/${project.id}`} aria-label={`View ${data.title} project`}>
+<a class="project-card" href={projectHref} aria-label={`View ${data.title} project`}>
   <ProjectCover title={data.title} category={data.category} coverImage={data.coverImage} coverAlt={data.coverAlt} />
   <div class="project-body">
     <div class="project-topline">

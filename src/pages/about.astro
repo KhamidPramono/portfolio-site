@@ -17,7 +17,7 @@ const skills = Object.entries(siteConfig.skills);
 
 <BaseLayout title="About" description={`About ${siteConfig.name}: ${siteConfig.biography}`}>
   <section class="site-shell about-page" aria-labelledby="about-title">
-    <SectionTitle eyebrow="Profile / Approach" title="About me" description="The person, skills, and interests behind the projects." headingId="about-title" />
+    <SectionTitle title="About me" headingId="about-title" />
 
     <div class="about-intro-grid">
       <div class="profile-frame about-photo">
@@ -29,7 +29,6 @@ const skills = Object.entries(siteConfig.skills);
       </div>
       <div class="about-copy">
         <p class="about-lead">{siteConfig.biography}</p>
-        <p>I care about systems that are understandable, maintainable, and useful—whether that means responsive player controls or a model whose results can be clearly explained.</p>
         <div class="hero-actions">
           <a class="button button--solid" href={`mailto:${siteConfig.email}`}>
             <Mail size={17} aria-hidden="true" /> Get in touch
@@ -41,35 +40,5 @@ const skills = Object.entries(siteConfig.skills);
       </div>
     </div>
 
-    <div class="about-section-heading">
-      <p class="eyebrow">Capabilities</p>
-      <h2>Skills & technologies</h2>
-    </div>
-    <div class="skills-grid">
-      {skills.map(([title, items], index) => <SkillList title={title} skills={items} index={index} />)}
-    </div>
-
-    <div class="about-details-grid">
-      <section>
-        <p class="eyebrow">Education</p>
-        <div class="education-list">
-          {siteConfig.education.map((item) => (
-            <article>
-              <span class="meta-label">{item.period}</span>
-              <h3>{item.qualification}</h3>
-              <p>{item.school}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section>
-        <p class="eyebrow">Current interests</p>
-        <ul class="interest-list">
-          {siteConfig.interests.map((interest) => (
-            <li><ArrowUpRight size={17} aria-hidden="true" /> {interest}</li>
-          ))}
-        </ul>
-      </section>
-    </div>
   </section>
 </BaseLayout>
